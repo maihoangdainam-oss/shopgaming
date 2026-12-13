@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GEARZONE - Cửa Hàng Gaming Gear Chính Hãng</title>
+    <style>
+        :root {
+            --bg-dark: #0b0e14;
+            --bg-card: #151a23;
+            --bg-hover: #1e2532;
+            --primary: #00f2fe;
+            --secondary: #4facfe;
+            --accent: #ff2a85;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #263042;
+            --success: #10b981;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        header {
+            background: rgba(11, 14, 20, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            padding: 15px 5%;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 900;
+            letter-spacing: 1px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .search-bar {
+            flex: 1;
+            max-width: 500px;
+            display: flex;
+            position: relative;
+        }
+
+        .search-bar input {
+            width: 100%;
+            padding: 10px 45px 10px 16px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            background: var(--bg-card);
+            color: var(--text-main);
+            font-size: 0.95rem;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .search-bar input:focus {
+            border-color: var(--primary);
+        }
+
+        .search-bar button {
+            position: absolute;
+            right: 8px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            cursor: pointer;
+            font-size: 1.1rem;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .cart-btn {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            color: var(--text-main);
+            padding: 10px 18px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.2s;
+            position: relative;
+        }
+
+        .cart-btn:hover {
+            border-color: var(--primary);
+            background: var(--bg-hover);
+        }
+
+        .cart-badge {
+            background: var(--accent);
+            color: white;
+            font-size: 0.75rem;
+            font-weight: bold;
+            padding: 2px 7px;
+            border-radius: 12px;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #111827 0%, #0f172a 50%, #1e1b4b 100%);
+            padding: 50px 5%;
+            border-bottom: 1px solid var(--border);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 12px;
+            font-weight: 800;
+        }
+
+        .hero h1 span {
+            color: var(--primary);
+        }
+
+        .hero p {
+            color: var(--text-muted);
+            max-width: 650px;
+            margin: 0 auto 25px;
+            font-size: 1.05rem;
+        }
+
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .hero-stats div strong {
+            color: var(--primary);
+            font-size: 1.1rem;
+        }
+
+        .controls {
+            padding: 25px 5% 10px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .categories {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .cat-btn {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            color: var(--text-muted);
+            padding: 8px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+
+        .cat-btn:hover, .cat-btn.active {
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            color: #0b0e14;
+            border-color: transparent;
+        }
+
+        .sort-box select {
+            background: var(--bg-card);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 8px 14px;
+            border-radius: 8px;
+            outline: none;
+            cursor: pointer;
+        }
+
+        .container {
+            padding: 20px 5% 60px;
+        }
+
+        .product-count {
+            color: var(--text-muted);
+            margin-bottom: 20px;
+            font-size: 0.95rem;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 22px;
+        }
+
+        .product-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
+            position: relative;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+            box-shadow: 0 10px 25px rgba(0, 242, 254, 0.12);
+        }
+
+        .badge-tag {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: var(--accent);
+            color: #fff;
+            font-size: 0.72rem;
+            font-weight: 700;
+            padding: 3px 8px;
+            border-radius: 4px;
+            z-index: 2;
+        }
+
+        .img-wrapper {
+            width: 100%;
+            height: 200px;
+            background: #1a212e;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .img-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s;
+        }
+
+        .product-card:hover .img-wrapper img {
+            transform: scale(1.05);
+        }
+
+        .product-info {
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+
+        .product-brand {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            color: var(--primary);
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            margin-bottom: 4px;
+        }
+
+        .product-title {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--text-main);
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            min-height: 48px;
+        }
+
+        .product-specs {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-bottom: 14px;
+            flex: 1;
+        }
+
+        .price-row {
+            display: flex;
+            align-items: baseline;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .price-current {
+            font-size: 1.15rem;
+            font-weight: 800;
+            color: #fff;
+        }
+
+        .price-old {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            text-decoration: line-through;
+        }
+
+        .add-btn {
+            width: 100%;
+            padding: 10px;
+            border: none;
+            border-radius: 8px;
+            background: var(--bg-hover);
+            color: var(--primary);
+            border: 1px solid var(--primary);
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .add-btn:hover {
+            background: var(--primary);
+            color: #0b0e14;
+        }
+
+        .cart-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 200;
+            display: none;
+            justify-content: flex-end;
+        }
+
+        .cart-overlay.open {
+            display: flex;
+        }
+
+        .cart-drawer {
+            width: 100%;
+            max-width: 420px;
+            background: var(--bg-card);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            border-left: 1px solid var(--border);
+            animation: slideIn 0.25s ease-out;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateX(100%); }
+            to { transform: translateX(0); }
+        }
+
+        .cart-header {
+            padding: 20px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        .cart-items {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--bg-dark);
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            gap: 10px;
+        }
+
+        .cart-item-info {
+            flex: 1;
+        }
+
+        .cart-item-title {
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .cart-item-price {
+            color: var(--primary);
+            font-size: 0.85rem;
+            font-weight: 700;
+        }
+
+        .qty-controls {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .qty-btn {
+            width: 26px;
+            height: 26px;
+            border-radius: 4px;
+            border: 1px solid var(--border);
+            background: var(--bg-card);
+            color: white;
+            cursor: pointer;
+        }
+
+        .cart-footer {
+            padding: 20px;
+            border-top: 1px solid var(--border);
+            background: var(--bg-dark);
+        }
+
+        .total-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 1.15rem;
+            font-weight: 800;
+            margin-bottom: 15px;
+        }
+
+        .checkout-btn {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            color: #0b0e14;
+            font-weight: 800;
+            font-size: 1rem;
+            cursor: pointer;
+        }
+
+        .chatbot-toggle {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            width: 58px;
+            height: 58px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: #0b0e14;
+            border: none;
+            font-size: 1.6rem;
+            cursor: pointer;
+            box-shadow: 0 6px 20px rgba(0, 242, 254, 0.35);
+            z-index: 150;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.2s;
+        }
+
+        .chatbot-toggle:hover {
+            transform: scale(1.08);
+        }
+
+        .chatbot-window {
+            position: fixed;
+            bottom: 95px;
+            right: 25px;
+            width: 340px;
+            max-width: calc(100vw - 40px);
+            height: 440px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            display: none;
+            flex-direction: column;
+            overflow: hidden;
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.6);
+            z-index: 150;
+        }
+
+        .chatbot-window.open {
+            display: flex;
+        }
+
+        .chat-header {
+            background: linear-gradient(90deg, #0f172a, #1e293b);
+            padding: 14px 16px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 700;
+        }
+
+        .chat-messages {
+            flex: 1;
+            padding: 14px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            font-size: 0.88rem;
+        }
+
+        .msg {
+            padding: 9px 13px;
+            border-radius: 10px;
+            max-width: 82%;
+        }
+
+        .msg.bot {
+            background: var(--bg-dark);
+            border: 1px solid var(--border);
+            align-self: flex-start;
+        }
+
+        .msg.user {
+            background: var(--primary);
+            color: #0b0e14;
+            font-weight: 600;
+            align-self: flex-end;
+        }
+
+        .chat-input-box {
+            display: flex;
+            border-top: 1px solid var(--border);
+            padding: 10px;
+            background: var(--bg-dark);
+            gap: 8px;
+        }
+
+        .chat-input-box input {
+            flex: 1;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            color: white;
+            padding: 8px 12px;
+            border-radius: 6px;
+            outline: none;
+        }
+
+        .chat-input-box button {
+            background: var(--primary);
+            color: #0b0e14;
+            border: none;
+            padding: 8px 14px;
+            border-radius: 6px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 25px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: var(--success);
+            color: #fff;
+            padding: 10px 22px;
+            border-radius: 8px;
+            font-weight: 600;
+            z-index: 300;
+            transition: transform 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+        }
+
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+        }
+
+        footer {
+            background: var(--bg-card);
+            border-top: 1px solid var(--border);
+            padding: 35px 5%;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="#" class="logo" onclick="resetFilters()">⚡ GEARZONE</a>
+        <div class="search-bar">
+            <input type="text" id="searchInput" placeholder="Tìm chuột, bàn phím, tai nghe, màn hình..." oninput="filterProducts()">
+            <button onclick="filterProducts()">🔍</button>
+        </div>
+        <div class="header-actions">
+            <button class="cart-btn" onclick="toggleCart()">
+                🛒 Giỏ hàng <span class="cart-badge" id="cartCount">0</span>
+            </button>
+        </div>
+    </header>
+
+    <section class="hero">
+        <h1>NÂNG TẦM GÓC GAMING CỦA BẠN CÙNG <span>GEARZONE</span></h1>
+        <p>Hệ thống phân phối Gaming Gear chính hãng hàng đầu: Chuột siêu nhẹ, Bàn phím cơ Custom, Tai nghe Esports & Màn hình tần số quét cao.</p>
+        <div class="hero-stats">
+            <div><strong>60+</strong> Sản phẩm sẵn kho</div>
+            <div><strong>24 Tháng</strong> Bảo hành 1 đổi 1</div>
+            <div><strong>2H</strong> Giao hàng hỏa tốc</div>
+        </div>
+    </section>
+
+    <div class="controls">
+        <div class="categories" id="categoryButtons">
+            <button class="cat-btn active" onclick="setCategory('all', this)">Tất cả (60)</button>
+            <button class="cat-btn" onclick="setCategory('mouse', this)">🖱️ Chuột Gaming (15)</button>
+            <button class="cat-btn" onclick="setCategory('keyboard', this)">⌨️ Bàn phím cơ (15)</button>
+            <button class="cat-btn" onclick="setCategory('headset', this)">🎧 Tai nghe (12)</button>
+            <button class="cat-btn" onclick="setCategory('monitor', this)">🖥️ Màn hình (10)</button>
+            <button class="cat-btn" onclick="setCategory('accessory', this)">🎮 Phụ kiện (8)</button>
+        </div>
+        <div class="sort-box">
+            <select id="sortSelect" onchange="filterProducts()">
+                <option value="default">Sắp xếp: Mặc định</option>
+                <option value="price-asc">Giá: Thấp đến Cao</option>
+                <option value="price-desc">Giá: Cao đến Thấp</option>
+                <option value="name-asc">Tên: A - Z</option>
+            </select>
+        </div>
+    </div>
+
+    <main class="container">
+        <div class="product-count" id="productCountText">Hiển thị 60 sản phẩm</div>
+        <div class="product-grid" id="productGrid"></div>
+    </main>
+
+    <div class="cart-overlay" id="cartOverlay" onclick="if(event.target === this) toggleCart()">
+        <div class="cart-drawer">
+            <div class="cart-header">
+                <h3>🛒 Giỏ hàng của bạn</h3>
+                <button class="close-btn" onclick="toggleCart()">&times;</button>
+            </div>
+            <div class="cart-items" id="cartItems"></div>
+            <div class="cart-footer">
+                <div class="total-row">
+                    <span>Tổng cộng:</span>
+                    <span id="cartTotal">0₫</span>
+                </div>
+                <button class="checkout-btn" onclick="checkout()">THANH TOÁN NGAY</button>
+            </div>
+        </div>
+    </div>
+
+    <button class="chatbot-toggle" onclick="toggleChat()" title="Tư vấn chọn Gear">💬</button>
+    <div class="chatbot-window" id="chatWindow">
+        <div class="chat-header">
+            <span>🤖 Trợ lý AI GEARZONE</span>
+            <button class="close-btn" onclick="toggleChat()" style="font-size:1.2rem;">&times;</button>
+        </div>
+        <div class="chat-messages" id="chatMessages">
+            <div class="msg bot">Xin chào! Mình là trợ lý GEARZONE. Bạn cần tư vấn chuột, bàn phím, tai nghe hay màn hình gaming trong tầm giá nào?</div>
+        </div>
+        <div class="chat-input-box">
+            <input type="text" id="chatInput" placeholder="Nhập câu hỏi..." onkeypress="if(event.key==='Enter') sendMessage()">
+            <button onclick="sendMessage()">Gửi</button>
+        </div>
+    </div>
+
+    <div class="toast" id="toast">Đã thêm vào giỏ hàng!</div>
+
+    <footer>
+        <p><strong>GEARZONE GAMING STORE</strong> — Đam mê công nghệ, bứt phá giới hạn.</p>
+    </footer>
+
+    <script>
+        const realPhotos = {
+            mouse: [
+                'https://images.unsplash.com/photo-1527814050087-3793815479db?auto=format&fit=crop&w=600&q=80',
+                'https://images.unsplash.com/photo-1615663245857-ac93bb7c39e7?auto=format&fit=crop&w=600&q=80',
+                'https://images.unsplash.com/photo-1629429408209-1f912961dbd8?auto=format&fit=crop&w=600&q=80',
+                'https://images.unsplash.com/photo-1586816879360-004f5b0c51e3?auto=format&fit=crop&w=600&q=80'
+            ],
+            keyboard: [
+                'https://images.unsplash.com/photo-1595225476474-87563907a212?auto=format&fit=crop&w=600&q=80',
+                'https://images.unsplash.com/photo-1511467687858-23d96c32e4ae?auto=format&fit=crop&w=600&q=80',
+                'https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=600&q=80',
+                'https://images.unsplash.com/photo-1618384887929-16ec33fab9ef?auto=format&fit=crop&w=600&q=80'
+            ],
+            headset: [
+                'https://images.unsplash.com/photo-1618366712010-f4ae9c647dcb?auto=format&fit=crop&w=600&q=80',
+                'https://images.unsplash.com/photo-1599669454699-248893623440?auto=format&fit=crop&w=600&q=80',
+                'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=600&q=80',
+                'https://images.unsplash.com/photo-1546435770-a3e426bf472b?auto=format&fit=crop&w=600&q=80'
+            ],
+            monitor: [
+                'https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?auto=format&fit=crop&w=600&q=80',
+                'https://images.unsplash.com/photo-1547119957-637f8679db1e?auto=format&fit=crop&w=600&q=80',
+                'https://images.unsplash.com/photo-1593640408182-31c70c8268f5?auto=format&fit=crop&w=600&q=80'
+            ],
+            accessory: [
+                'https://images.unsplash.com/photo-1600080972464-8e5f35f63d08?auto=format&fit=crop&w=600&q=80',
+                'https://images.unsplash.com/photo-1592840496694-26d035b52b48?auto=format&fit=crop&w=600&q=80',
+                'https://images.unsplash.com/photo-1590602847861-f357a9332bbc?auto=format&fit=crop&w=600&q=80'
+            ]
+        };
+
+        const products = [
+            { id: 1, name: 'Logitech G Pro X Superlight 2', brand: 'Logitech', category: 'mouse', price: 3290000, oldPrice: 3690000, specs: '60g • Cảm biến HERO 2 32K DPI • Wireless', badge: 'HOT' },
+            { id: 2, name: 'Razer Viper V3 Pro', brand: 'Razer', category: 'mouse', price: 3790000, oldPrice: 4190000, specs: '54g • Focus Pro 35K • Polling Rate 8000Hz', badge: 'PRO' },
+            { id: 3, name: 'Razer DeathAdder V3 Pro', brand: 'Razer', category: 'mouse', price: 3190000, oldPrice: 3590000, specs: '63g • Công thái học • Switch quang học Gen-3' },
+            { id: 4, name: 'Pulsar X2V2 Wireless', brand: 'Pulsar', category: 'mouse', price: 2190000, oldPrice: 2490000, specs: '53g • PAW3395 • Dáng đối xứng siêu nhẹ' },
+            { id: 5, name: 'Lamzu Atlantis OG V2 4K', brand: 'Lamzu', category: 'mouse', price: 2290000, oldPrice: 2590000, specs: '55g • Kèm Dongle 4K • Pin 70 giờ', badge: '4K' },
+            { id: 6, name: 'Zowie EC2-CW Wireless', brand: 'Zowie', category: 'mouse', price: 3490000, oldPrice: 3890000, specs: 'Chuẩn Esports FPS • Kèm đế sạc thu sóng' },
+            { id: 7, name: 'SteelSeries Aerox 3 Wireless', brand: 'SteelSeries', category: 'mouse', price: 1890000, oldPrice: 2290000, specs: '68g • Thiết kế tổ ong kháng nước IP54' },
+            { id: 8, name: 'Logitech G502 X Plus Lightspeed', brand: 'Logitech', category: 'mouse', price: 3390000, oldPrice: 3790000, specs: 'LED RGB 8 vùng • 13 nút lập trình' },
+            { id: 9, name: 'VGN Dragonfly F1 MOBA', brand: 'VGN', category: 'mouse', price: 1090000, oldPrice: 1350000, specs: '55g • PAW3395 • Pin 130 giờ cực trâu', badge: 'BEST VALUE' },
+            { id: 10, name: 'VXE R1 Pro Max', brand: 'VXE', category: 'mouse', price: 990000, oldPrice: 1190000, specs: '54g • PAW3395 • Lớp phủ chống bám mồ hôi' },
+            { id: 11, name: 'Darmoshark M3 Pro 4K', brand: 'Darmoshark', category: 'mouse', price: 1150000, oldPrice: 1390000, specs: '55g • PAW3395 • Hỗ trợ 4000Hz' },
+            { id: 12, name: 'Corsair M75 Air Wireless', brand: 'Corsair', category: 'mouse', price: 2690000, oldPrice: 2990000, specs: '60g • Marksman 26K DPI • Siêu mượt' },
+            { id: 13, name: 'ASUS ROG Harpe Ace Aim Lab', brand: 'ASUS ROG', category: 'mouse', price: 2790000, oldPrice: 3190000, specs: '54g • AimPoint 36K DPI • Hợp tác Aim Lab' },
+            { id: 14, name: 'Endgame Gear OP1we', brand: 'Endgame Gear', category: 'mouse', price: 1990000, oldPrice: 2290000, specs: '58.5g • Switch Kailh GO • Dáng nhỏ gọn' },
+            { id: 15, name: 'Logitech G102 Lightsync', brand: 'Logitech', category: 'mouse', price: 390000, oldPrice: 490000, specs: '8000 DPI • LED RGB • Quốc dân giá rẻ', badge: 'SALE' },
+
+            { id: 16, name: 'Wooting 60HE+', brand: 'Wooting', category: 'keyboard', price: 4890000, oldPrice: 5290000, specs: 'Rapid Trigger • Switch từ tính Lekker • 60%', badge: 'TOP FPS' },
+            { id: 17, name: 'Razer Huntsman V3 Pro TKL', brand: 'Razer', category: 'keyboard', price: 4990000, oldPrice: 5490000, specs: 'Analog Optical Gen-2 • Rapid Trigger • TKL' },
+            { id: 18, name: 'Keychron Q1 Pro QMK/VIA', brand: 'Keychron', category: 'keyboard', price: 4190000, oldPrice: 4590000, specs: 'Full nhôm CNC • Gasket Mount • Bluetooth 5.1' },
+            { id: 19, name: 'Aula F75 Gasket Wireless', brand: 'Aula', category: 'keyboard', price: 1190000, oldPrice: 1490000, specs: '3 Mode • Núm xoay • Âm gõ creamy cực đã', badge: 'HOT' },
+            { id: 20, name: 'Rainy 75 Nhôm Nguyên Khối', brand: 'WOBKEY', category: 'keyboard', price: 2390000, oldPrice: 2690000, specs: 'Vỏ nhôm CNC • Tạ gương • Hotswap 3 Mode' },
+            { id: 21, name: 'MonsGeek M1W V3', brand: 'MonsGeek', category: 'keyboard', price: 2190000, oldPrice: 2490000, specs: 'Layout 75% nhôm • Mạch xuôi • Pin 6000mAh' },
+            { id: 22, name: 'Akko 5075B Plus Dracula', brand: 'Akko', category: 'keyboard', price: 1690000, oldPrice: 1990000, specs: 'Keycap PBT Double-shot • LED RGB • 3 Mode' },
+            { id: 23, name: 'Logitech G Pro X TKL Lightspeed', brand: 'Logitech', category: 'keyboard', price: 3990000, oldPrice: 4390000, specs: 'Không dây Lightspeed • Keycap PBT • Kèm hộp' },
+            { id: 24, name: 'ASUS ROG Azoth Wireless', brand: 'ASUS ROG', category: 'keyboard', price: 5490000, oldPrice: 5990000, specs: 'Màn hình OLED 2 inch • Switch NX pre-lubed' },
+            { id: 25, name: 'NuPhy Air75 V2 Low-Profile', brand: 'NuPhy', category: 'keyboard', price: 2890000, oldPrice: 3190000, specs: 'Siêu mỏng • QMK/VIA • Polling 1000Hz' },
+            { id: 26, name: 'Leobog Hi75 Aluminum', brand: 'Leobog', category: 'keyboard', price: 1490000, oldPrice: 1750000, specs: 'Khung nhôm • Núm vặn kim loại • Hotswap' },
+            { id: 27, name: 'DrunkDeer A75 Rapid Trigger', brand: 'DrunkDeer', category: 'keyboard', price: 2490000, oldPrice: 2790000, specs: 'Switch từ tính • Hành trình tùy chỉnh 0.2-3.8mm' },
+            { id: 28, name: 'Corsair K70 RGB Pro', brand: 'Corsair', category: 'keyboard', price: 3190000, oldPrice: 3690000, specs: 'Cherry MX Speed • Công nghệ AXON 8000Hz' },
+            { id: 29, name: 'SteelSeries Apex Pro TKL (2023)', brand: 'SteelSeries', category: 'keyboard', price: 4290000, oldPrice: 4690000, specs: 'OmniPoint 2.0 • Màn hình OLED thông minh' },
+            { id: 30, name: 'Xinmeng M71 Nhôm CNC', brand: 'Xinmeng', category: 'keyboard', price: 1390000, oldPrice: 1650000, specs: 'Layout 68% gọn gàng • LED viền RGB' },
+
+            { id: 31, name: 'HyperX Cloud III Wireless', brand: 'HyperX', category: 'headset', price: 3290000, oldPrice: 3690000, specs: 'Pin 120 giờ • Âm thanh DTS Spatial • Siêu êm', badge: 'PIN 120H' },
+            { id: 32, name: 'Logitech G Pro X 2 Lightspeed', brand: 'Logitech', category: 'headset', price: 4790000, oldPrice: 5290000, specs: 'Màng loa Graphene 50mm • Bluetooth + 2.4GHz' },
+            { id: 33, name: 'Razer BlackShark V2 Pro (2023)', brand: 'Razer', category: 'headset', price: 4290000, oldPrice: 4790000, specs: 'Mic HyperClear Super Wideband • Pin 70 giờ', badge: 'ESPORTS' },
+            { id: 34, name: 'SteelSeries Arctis Nova Pro Wireless', brand: 'SteelSeries', category: 'headset', price: 7490000, oldPrice: 8290000, specs: 'Chống ồn chủ động ANC • 2 pin thay nóng' },
+            { id: 35, name: 'HyperX Cloud II Wired', brand: 'HyperX', category: 'headset', price: 1690000, oldPrice: 2190000, specs: 'Soundcard USB 7.1 • Huyền thoại phòng net & giải đấu', badge: 'SALE' },
+            { id: 36, name: 'Corsair HS80 Max Wireless', brand: 'Corsair', category: 'headset', price: 3590000, oldPrice: 3990000, specs: 'Dolby Atmos • Mic chuẩn phát thanh • Pin 65h' },
+            { id: 37, name: 'ASUS ROG Delta S Wireless', brand: 'ASUS ROG', category: 'headset', price: 3890000, oldPrice: 4390000, specs: 'Chụp tai chữ D công thái học • Mic khử ồn AI' },
+            { id: 38, name: 'Logitech G733 Lightspeed RGB', brand: 'Logitech', category: 'headset', price: 2790000, oldPrice: 3190000, specs: 'Siêu nhẹ 278g • Dây đeo co giãn thời trang' },
+            { id: 39, name: 'Razer Barracuda X (2022)', brand: 'Razer', category: 'headset', price: 2190000, oldPrice: 2590000, specs: 'Đa nền tảng PC/PS5/Mobile • Pin 50 giờ' },
+            { id: 40, name: 'Moondrop Chu II IEM', brand: 'Moondrop', category: 'headset', price: 490000, oldPrice: 590000, specs: 'Tai nghe nhét tai chơi FPS • Vỏ hợp kim kẽm' },
+            { id: 41, name: 'Truthear x Crinacle Zero:RED', brand: 'Truthear', category: 'headset', price: 1350000, oldPrice: 1550000, specs: 'Dual Dynamic Driver • Nghe tiếng bước chân cực rõ' },
+            { id: 42, name: 'SteelSeries Arctis Nova 7', brand: 'SteelSeries', category: 'headset', price: 3990000, oldPrice: 4490000, specs: 'Nghe đồng thời 2 nguồn âm thanh • Pin 38h' },
+
+            { id: 43, name: 'ASUS ROG Swift OLED PG27AQDM', brand: 'ASUS ROG', category: 'monitor', price: 21990000, oldPrice: 24990000, specs: '27 inch 2K OLED • 240Hz • 0.03ms • Tản nhiệt custom', badge: 'OLED 240HZ' },
+            { id: 44, name: 'Zowie XL2566K 360Hz DyAc+', brand: 'Zowie', category: 'monitor', price: 14990000, oldPrice: 16490000, specs: '24.5 inch FHD TN • 360Hz • Chuyên Valorant/CS2', badge: '360HZ' },
+            { id: 45, name: 'LG UltraGear 27GR95QE-B OLED', brand: 'LG', category: 'monitor', price: 18990000, oldPrice: 21990000, specs: '27 inch QHD OLED • 240Hz • G-Sync Compatible' },
+            { id: 46, name: 'Dell Alienware AW2523HF', brand: 'Alienware', category: 'monitor', price: 9490000, oldPrice: 10990000, specs: '24.5 inch Fast IPS • 360Hz • 0.5ms GtG' },
+            { id: 47, name: 'ASUS TUF Gaming VG27AQ3A', brand: 'ASUS', category: 'monitor', price: 5690000, oldPrice: 6490000, specs: '27 inch 2K Fast IPS • 180Hz • 1ms', badge: 'BEST SELLER' },
+            { id: 48, name: 'LG UltraGear 24GN65R-B', brand: 'LG', category: 'monitor', price: 3290000, oldPrice: 3890000, specs: '24 inch FHD IPS • 144Hz • 1ms • Chân xoay dọc' },
+            { id: 49, name: 'Gigabyte M27Q X 240Hz', brand: 'Gigabyte', category: 'monitor', price: 8990000, oldPrice: 9990000, specs: '27 inch 2K SS IPS • 240Hz • Tích hợp KVM' },
+            { id: 50, name: 'AOC 24G4E Fast IPS 180Hz', brand: 'AOC', category: 'monitor', price: 2890000, oldPrice: 3390000, specs: '23.8 inch FHD Fast IPS • 180Hz • 0.5ms MPRT', badge: 'GIÁ TỐT' },
+            { id: 51, name: 'MSI MAG 274QRF QD E2', brand: 'MSI', category: 'monitor', price: 6890000, oldPrice: 7590000, specs: '27 inch 2K Quantum Dot • 180Hz • Màu sắc siêu chuẩn' },
+            { id: 52, name: 'Samsung Odyssey G6 OLED G60SD', brand: 'Samsung', category: 'monitor', price: 19490000, oldPrice: 22490000, specs: '27 inch QHD QD-OLED • 360Hz • Chống chói Glare Free' },
+
+            { id: 53, name: 'Artisan Ninja FX Zero Soft XL', brand: 'Artisan', category: 'accessory', price: 1490000, oldPrice: 1690000, specs: '490x420x4mm • Made in Japan • Chuẩn mực lót chuột', badge: 'JAPAN' },
+            { id: 54, name: 'Logitech G640 Large Cloth Pad', brand: 'Logitech', category: 'accessory', price: 690000, oldPrice: 850000, specs: '460x400x3mm • Bề mặt tối ưu cảm biến HERO' },
+            { id: 55, name: 'Lethal Gaming Gear Saturn Pro', brand: 'LGG', category: 'accessory', price: 1290000, oldPrice: 1490000, specs: 'Đế Poron Nhật Bản • Bề mặt Control mượt mà' },
+            { id: 56, name: 'HyperX QuadCast S RGB Mic', brand: 'HyperX', category: 'accessory', price: 3190000, oldPrice: 3690000, specs: 'Micro thu âm USB • Chạm tắt tiếng • Shockmount' },
+            { id: 57, name: 'Elgato Stream Deck MK.2', brand: 'Elgato', category: 'accessory', price: 3790000, oldPrice: 4190000, specs: '15 phím LCD tùy biến • Điều khiển OBS/Discord' },
+            { id: 58, name: 'Tay cầm Xbox Series X Wireless', brand: 'Microsoft', category: 'accessory', price: 1390000, oldPrice: 1590000, specs: 'Kết nối PC/Xbox/Mobile • Cổng USB-C' },
+            { id: 59, name: 'Tay cầm Sony DualSense PS5', brand: 'Sony', category: 'accessory', price: 1690000, oldPrice: 1890000, specs: 'Haptic Feedback • Adaptive Triggers' },
+            { id: 60, name: 'Giá treo màn hình Human Motion T9 Pro', brand: 'Human Motion', category: 'accessory', price: 1250000, oldPrice: 1490000, specs: 'Tải trọng 18kg • Trợ lực piston siêu bền' }
+        ];
+
+        function getRealPhotoUrl(p) {
+            const list = realPhotos[p.category] || realPhotos.accessory;
+            return list[p.id % list.length];
+        }
+
+        let currentCategory = 'all';
+        let cart = JSON.parse(localStorage.getItem('gearzone_cart')) || [];
+
+        function formatVND(amount) {
+            return amount.toLocaleString('vi-VN') + '₫';
+        }
+
+        function renderProducts(list) {
+            const grid = document.getElementById('productGrid');
+            const countText = document.getElementById('productCountText');
+            countText.textContent = `Hiển thị ${list.length} sản phẩm`;
+
+            if (list.length === 0) {
+                grid.innerHTML = `<div style="grid-column: 1/-1; text-align:center; padding: 40px; color: var(--text-muted);">Không tìm thấy sản phẩm nào phù hợp.</div>`;
+                return;
+            }
+
+            grid.innerHTML = list.map(p => `
+                <div class="product-card">
+                    ${p.badge ? `<span class="badge-tag">${p.badge}</span>` : ''}
+                    <div class="img-wrapper">
+                        <img src="${getRealPhotoUrl(p)}" alt="${p.name}" loading="lazy">
+                    </div>
+                    <div class="product-info">
+                        <div class="product-brand">${p.brand}</div>
+                        <h3 class="product-title" title="${p.name}">${p.name}</h3>
+                        <p class="product-specs">${p.specs}</p>
+                        <div class="price-row">
+                            <span class="price-current">${formatVND(p.price)}</span>
+                            <span class="price-old">${formatVND(p.oldPrice)}</span>
+                        </div>
+                        <button class="add-btn" onclick="addToCart(${p.id})">+ Thêm vào giỏ</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function setCategory(cat, btn) {
+            currentCategory = cat;
+            document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            filterProducts();
+        }
+
+        function resetFilters() {
+            currentCategory = 'all';
+            document.getElementById('searchInput').value = '';
+            document.getElementById('sortSelect').value = 'default';
+            document.querySelectorAll('.cat-btn').forEach((b, idx) => {
+                b.classList.toggle('active', idx === 0);
+            });
+            filterProducts();
+        }
+
+        function filterProducts() {
+            const keyword = document.getElementById('searchInput').value.toLowerCase().trim();
+            const sortVal = document.getElementById('sortSelect').value;
+
+            let filtered = products.filter(p => {
+                const matchCat = currentCategory === 'all' || p.category === currentCategory;
+                const matchText = p.name.toLowerCase().includes(keyword) ||
+                                  p.brand.toLowerCase().includes(keyword) ||
+                                  p.specs.toLowerCase().includes(keyword);
+                return matchCat && matchText;
+            });
+
+            if (sortVal === 'price-asc') {
+                filtered.sort((a, b) => a.price - b.price);
+            } else if (sortVal === 'price-desc') {
+                filtered.sort((a, b) => b.price - a.price);
+            } else if (sortVal === 'name-asc') {
+                filtered.sort((a, b) => a.name.localeCompare(b.name));
+            }
+
+            renderProducts(filtered);
+        }
+
+        function saveCart() {
+            localStorage.setItem('gearzone_cart', JSON.stringify(cart));
+            updateCartUI();
+        }
+
+        function addToCart(id) {
+            const product = products.find(p => p.id === id);
+            const existing = cart.find(item => item.id === id);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({ ...product, qty: 1 });
+            }
+            saveCart();
+            showToast(`Đã thêm "${product.name}" vào giỏ!`);
+        }
+
+        function changeQty(id, delta) {
+            const item = cart.find(i => i.id === id);
+            if (!item) return;
+            item.qty += delta;
+            if (item.qty <= 0) {
+                cart = cart.filter(i => i.id !== id);
+            }
+            saveCart();
+        }
+
+        function updateCartUI() {
+            const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+            const totalPrice = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+
+            document.getElementById('cartCount').textContent = totalQty;
+            document.getElementById('cartTotal').textContent = formatVND(totalPrice);
+
+            const cartContainer = document.getElementById('cartItems');
+            if (cart.length === 0) {
+                cartContainer.innerHTML = `<p style="text-align:center; color:var(--text-muted); margin-top:40px;">Giỏ hàng của bạn đang trống.</p>`;
+                return;
+            }
+
+            cartContainer.innerHTML = cart.map(item => `
+                <div class="cart-item">
+                    <div class="cart-item-info">
+                        <div class="cart-item-title">${item.name}</div>
+                        <div class="cart-item-price">${formatVND(item.price)}</div>
+                    </div>
+                    <div class="qty-controls">
+                        <button class="qty-btn" onclick="changeQty(${item.id}, -1)">-</button>
+                        <span>${item.qty}</span>
+                        <button class="qty-btn" onclick="changeQty(${item.id}, 1)">+</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function toggleCart() {
+            document.getElementById('cartOverlay').classList.toggle('open');
+        }
+
+        function checkout() {
+            if (cart.length === 0) {
+                alert('Giỏ hàng đang trống! Hãy chọn sản phẩm trước nhé.');
+                return;
+            }
+            const total = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+            alert(`Đặt hàng thành công tại GEARZONE!\nTổng thanh toán: ${formatVND(total)}\nCảm ơn bạn đã mua sắm!`);
+            cart = [];
+            saveCart();
+            toggleCart();
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            toast.textContent = msg;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 2200);
+        }
+
+        function toggleChat() {
+            document.getElementById('chatWindow').classList.toggle('open');
+        }
+
+        function sendMessage() {
+            const input = document.getElementById('chatInput');
+            const text = input.value.trim();
+            if (!text) return;
+
+            const box = document.getElementById('chatMessages');
+            box.innerHTML += `<div class="msg user">${text}</div>`;
+            input.value = '';
+
+            setTimeout(() => {
+                const reply = getBotReply(text.toLowerCase());
+                box.innerHTML += `<div class="msg bot">${reply}</div>`;
+                box.scrollTop = box.scrollHeight;
+            }, 350);
+        }
+
+        function getBotReply(q) {
+            if (q.includes('chuột') || q.includes('mouse')) {
+                return 'Nếu bạn chơi FPS tầm giá 1 triệu, tham khảo <b>VXE R1 Pro Max (990k)</b> hoặc <b>VGN Dragonfly F1 MOBA (1.090k)</b>. Cao cấp hơn có <b>Logitech G Pro X Superlight 2</b> và <b>Razer Viper V3 Pro</b>!';
+            }
+            if (q.includes('phím') || q.includes('keyboard')) {
+                return 'Bàn phím cơ bán chạy nhất hiện tại là <b>Aula F75 (1.190k)</b> (gõ êm, 3 mode) và <b>Wooting 60HE+</b> nếu bạn cần Rapid Trigger leo rank Valorant/CS2!';
+            }
+            if (q.includes('tai nghe') || q.includes('headset')) {
+                return 'Không dây pin trâu thì <b>HyperX Cloud III Wireless (pin 120h)</b> là vô đối. Còn thích tai nghe nhét tai nghe bước chân rõ thì chọn <b>Truthear Zero:RED</b> nhé!';
+            }
+            if (q.includes('màn hình') || q.includes('monitor')) {
+                return 'Tầm 3 triệu có <b>AOC 24G4E 180Hz</b>, 2K ngon bổ rẻ có <b>ASUS VG27AQ3A</b>, còn đỉnh cao Esports thì <b>Zowie XL2566K 360Hz</b> hoặc <b>ROG Swift OLED</b>!';
+            }
+            if (q.includes('bảo hành') || q.includes('ship') || q.includes('giao')) {
+                return 'GEARZONE bảo hành chính hãng 24 tháng 1 đổi 1 và hỗ trợ giao hỏa tốc 2H nội thành ạ!';
+            }
+            return 'Bạn có thể gõ tên sản phẩm vào thanh tìm kiếm phía trên hoặc hỏi mình về: <b>chuột, bàn phím, tai nghe, màn hình</b> để mình gợi ý nhé!';
+        }
+
+        renderProducts(products);
+        updateCartUI();
+    </script>
+</body>
+</html>
